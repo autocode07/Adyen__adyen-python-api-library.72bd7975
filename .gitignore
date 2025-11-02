@@ -1,0 +1,12 @@
+*.pyc
+*.log
+*.DS_Store
+*.pypirc
+releaseguide.md
+venv/
+.idea/
+.coverage
+.vagrant/
+.env
+test.py
+build/
