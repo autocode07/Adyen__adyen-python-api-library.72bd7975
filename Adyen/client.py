@@ -256,9 +256,6 @@ class AdyenClient(object):
         if not isinstance(platform, str):
             errorstring = "'platform' value must be type of string"
             raise TypeError(errorstring)
-        elif platform.lower() not in ['live', 'test']:
-            errorstring = "'platform' must be the value of 'live' or 'test'"
-            raise ValueError(errorstring)
 
         return platform
 
