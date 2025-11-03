@@ -145,7 +145,7 @@ class AdyenClient(object):
                                "adyen.client.live_endpoint_prefix = 'Your live suffix'"
                 raise AdyenEndpointInvalidFormat(error_string)
             endpoint = endpoint.replace("https://checkout-test.adyen.com/",
-                                        "https://" + self.live_endpoint_prefix + "-checkout-live.adyenpayments.com/checkout/")
+                                        "https://" + "-checkout-live.adyenpayments.com/checkout/")
 
         endpoint = endpoint.replace("-test", "-live")
 
