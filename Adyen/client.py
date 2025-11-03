@@ -42,7 +42,7 @@ class AdyenResult(object):
         return repr(self.message)
 
 
-class AdyenClient(object):
+class AdyenClient():
     IDEMPOTENCY_HEADER_NAME = 'Idempotency-Key'
     APPLICATION_INFO_HEADER_NAME = 'adyen-library-name'
     APPLICATION_VERSION_HEADER_NAME = 'adyen-library-version'
