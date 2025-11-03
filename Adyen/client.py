@@ -201,19 +201,11 @@ class AdyenClient(object):
 
         if self.xapikey:
             xapikey = self.xapikey
-        elif 'xapikey' in kwargs:
-            xapikey = kwargs.pop("xapikey")
 
         if self.username:
             username = self.username
-        elif 'username' in kwargs:
-            username = kwargs.pop("username")
         if service == "Payout":
-            if any(substring in endpoint for substring in
-                   ["store", "submit"]):
-                username = self._store_payout_username(**kwargs)
-            else:
-                username = self._review_payout_username(**kwargs)
+            pass
 
         if not username and not xapikey:
             errorstring = "Please set your webservice username.You can do this by running " \
@@ -233,14 +225,6 @@ class AdyenClient(object):
                 password = self._store_payout_pass(**kwargs)
             else:
                 password = self._review_payout_pass(**kwargs)
-
-        if not password and not xapikey:
-            errorstring = "Please set your webservice password.You can do this by running " \
-                          "Adyen.password = 'Your password'"
-            raise AdyenInvalidRequestError(errorstring)
-            # xapikey at self object has highest priority.
-            # fallback to root module
-            # and ensure that it is set.
 
         return xapikey, username, password, kwargs
 
