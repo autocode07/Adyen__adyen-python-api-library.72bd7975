@@ -394,11 +394,6 @@ class AdyenClient(object):
             AdyenResult: Result object if successful.
         """
 
-        try:
-            response = json_lib.loads(raw_response)
-        except json_lib.JSONDecodeError:
-            response = {}
-
         if status_code not in [200, 201, 202, 204]:
             self._raise_http_error(url, response, status_code,
                                    headers.get('pspReference'),
